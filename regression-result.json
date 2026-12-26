@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "release": "deliberately defective baseline",
+    "tests": 13,
+    "failed": [
+      "test_api.APIContract.test_CANCEL_REPEAT_QA002",
+      "test_api.APIContract.test_NEGATIVE_QUANTITY_QA001",
+      "test_api.APIContract.test_ZERO_QUANTITY_QA001"
+    ],
+    "errors": [],
+    "passed": 10
+  },
+  "corrected": {
+    "release": "corrected",
+    "tests": 13,
+    "failed": [],
+    "errors": [],
+    "passed": 13
+  },
+  "expected_baseline_failures": [
+    "test_CANCEL_REPEAT_QA002",
+    "test_NEGATIVE_QUANTITY_QA001",
+    "test_ZERO_QUANTITY_QA001"
+  ],
+  "gate_pass": true
+}

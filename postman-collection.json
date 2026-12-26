@@ -1,0 +1,62 @@
+{
+  "info": {
+    "name": "Inventory API QA Lab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8088"
+    }
+  ],
+  "item": [
+    {
+      "name": "Stock",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/items/SKU-1"
+      }
+    },
+    {
+      "name": "Reserve 3",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/reservations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\": \"SKU-1\", \"quantity\": 3}"
+        }
+      }
+    },
+    {
+      "name": "Invalid quantity",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/reservations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\": \"SKU-1\", \"quantity\": -2}"
+        }
+      }
+    },
+    {
+      "name": "Cancel first reservation (fresh server)",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/reservations/1/cancel"
+      }
+    }
+  ]
+}

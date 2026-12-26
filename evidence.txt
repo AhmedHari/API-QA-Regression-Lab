@@ -1,0 +1,89 @@
+test_BAD_JSON (test_api.APIContract.test_BAD_JSON) ... ok
+test_BOUNDARY_ALL_STOCK (test_api.APIContract.test_BOUNDARY_ALL_STOCK) ... ok
+test_CANCEL_REPEAT_QA002 (test_api.APIContract.test_CANCEL_REPEAT_QA002) ... ok
+test_CANCEL_SUCCESS (test_api.APIContract.test_CANCEL_SUCCESS) ... ok
+test_CONCURRENT_RESERVATIONS (test_api.APIContract.test_CONCURRENT_RESERVATIONS) ... ok
+test_INITIAL_STOCK (test_api.APIContract.test_INITIAL_STOCK) ... ok
+test_INVALID_TYPE (test_api.APIContract.test_INVALID_TYPE) ... ok
+test_NEGATIVE_QUANTITY_QA001 (test_api.APIContract.test_NEGATIVE_QUANTITY_QA001) ... ok
+test_OVER_STOCK (test_api.APIContract.test_OVER_STOCK) ... ok
+test_RESERVE_SUCCESS (test_api.APIContract.test_RESERVE_SUCCESS) ... ok
+test_UNKNOWN_ITEM (test_api.APIContract.test_UNKNOWN_ITEM) ... ok
+test_UNKNOWN_RESERVATION (test_api.APIContract.test_UNKNOWN_RESERVATION) ... ok
+test_ZERO_QUANTITY_QA001 (test_api.APIContract.test_ZERO_QUANTITY_QA001) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.627s
+
+OK
+EXPECTED BASELINE FAILURES
+test_BAD_JSON (test_api.APIContract.test_BAD_JSON) ... ok
+test_BOUNDARY_ALL_STOCK (test_api.APIContract.test_BOUNDARY_ALL_STOCK) ... ok
+test_CANCEL_REPEAT_QA002 (test_api.APIContract.test_CANCEL_REPEAT_QA002) ... FAIL
+test_CANCEL_SUCCESS (test_api.APIContract.test_CANCEL_SUCCESS) ... ok
+test_CONCURRENT_RESERVATIONS (test_api.APIContract.test_CONCURRENT_RESERVATIONS) ... ok
+test_INITIAL_STOCK (test_api.APIContract.test_INITIAL_STOCK) ... ok
+test_INVALID_TYPE (test_api.APIContract.test_INVALID_TYPE) ... ok
+test_NEGATIVE_QUANTITY_QA001 (test_api.APIContract.test_NEGATIVE_QUANTITY_QA001) ... FAIL
+test_OVER_STOCK (test_api.APIContract.test_OVER_STOCK) ... ok
+test_RESERVE_SUCCESS (test_api.APIContract.test_RESERVE_SUCCESS) ... ok
+test_UNKNOWN_ITEM (test_api.APIContract.test_UNKNOWN_ITEM) ... ok
+test_UNKNOWN_RESERVATION (test_api.APIContract.test_UNKNOWN_RESERVATION) ... ok
+test_ZERO_QUANTITY_QA001 (test_api.APIContract.test_ZERO_QUANTITY_QA001) ... FAIL
+
+======================================================================
+FAIL: test_CANCEL_REPEAT_QA002 (test_api.APIContract.test_CANCEL_REPEAT_QA002)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/shared/academy-projects/API-QA-Regression-Lab/test_api.py", line 53, in test_CANCEL_REPEAT_QA002
+    self.assertEqual(self.stock(),10)
+AssertionError: 14 != 10
+
+======================================================================
+FAIL: test_NEGATIVE_QUANTITY_QA001 (test_api.APIContract.test_NEGATIVE_QUANTITY_QA001)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/shared/academy-projects/API-QA-Regression-Lab/test_api.py", line 39, in test_NEGATIVE_QUANTITY_QA001
+    self.assertEqual((status,self.stock()),(400,10))
+AssertionError: Tuples differ: (201, 12) != (400, 10)
+
+First differing element 0:
+201
+400
+
+- (201, 12)
++ (400, 10)
+
+======================================================================
+FAIL: test_ZERO_QUANTITY_QA001 (test_api.APIContract.test_ZERO_QUANTITY_QA001)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/shared/academy-projects/API-QA-Regression-Lab/test_api.py", line 41, in test_ZERO_QUANTITY_QA001
+    self.assertEqual(self.reserve(0)[0],400)
+AssertionError: 201 != 400
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.658s
+
+FAILED (failures=3)
+
+CORRECTED RELEASE
+test_BAD_JSON (test_api.APIContract.test_BAD_JSON) ... ok
+test_BOUNDARY_ALL_STOCK (test_api.APIContract.test_BOUNDARY_ALL_STOCK) ... ok
+test_CANCEL_REPEAT_QA002 (test_api.APIContract.test_CANCEL_REPEAT_QA002) ... ok
+test_CANCEL_SUCCESS (test_api.APIContract.test_CANCEL_SUCCESS) ... ok
+test_CONCURRENT_RESERVATIONS (test_api.APIContract.test_CONCURRENT_RESERVATIONS) ... ok
+test_INITIAL_STOCK (test_api.APIContract.test_INITIAL_STOCK) ... ok
+test_INVALID_TYPE (test_api.APIContract.test_INVALID_TYPE) ... ok
+test_NEGATIVE_QUANTITY_QA001 (test_api.APIContract.test_NEGATIVE_QUANTITY_QA001) ... ok
+test_OVER_STOCK (test_api.APIContract.test_OVER_STOCK) ... ok
+test_RESERVE_SUCCESS (test_api.APIContract.test_RESERVE_SUCCESS) ... ok
+test_UNKNOWN_ITEM (test_api.APIContract.test_UNKNOWN_ITEM) ... ok
+test_UNKNOWN_RESERVATION (test_api.APIContract.test_UNKNOWN_RESERVATION) ... ok
+test_ZERO_QUANTITY_QA001 (test_api.APIContract.test_ZERO_QUANTITY_QA001) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.621s
+
+OK
+

@@ -1,0 +1,14 @@
+case,requirement,scenario,expected
+INITIAL_STOCK,REQ-01,Fresh stock query,200 and available 10
+RESERVE_SUCCESS,REQ-02,Reserve 3,201 and available 7
+BOUNDARY_ALL_STOCK,REQ-02,Reserve 10,201 and available 0
+OVER_STOCK,REQ-03,Reserve 11,409 and unchanged stock
+NEGATIVE_QUANTITY_QA001,REQ-04,Reserve -2,400 and unchanged stock
+ZERO_QUANTITY_QA001,REQ-04,Reserve 0,400
+INVALID_TYPE,REQ-04,Boolean or string quantity,400 and unchanged stock
+UNKNOWN_ITEM,REQ-05,Unknown SKU,404
+BAD_JSON,REQ-04,Malformed request,400
+CANCEL_SUCCESS,REQ-06,Cancel active reservation,200 and restored stock
+CANCEL_REPEAT_QA002,REQ-07,Cancel same reservation twice,200 and restored once
+UNKNOWN_RESERVATION,REQ-05,Cancel absent reservation,404
+CONCURRENT_RESERVATIONS,REQ-03,Two overlapping requests for 6,One 201 one 409 and remaining 4
